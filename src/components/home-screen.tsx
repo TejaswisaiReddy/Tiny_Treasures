@@ -10,19 +10,12 @@ import { ProductCard } from "@/components/product-card";
 import { useFavorites } from "@/components/favorites-provider";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { useCart } from "@/components/cart-provider";
-import { recentProducts, seasonalProducts, type Product } from "@/lib/products";
+import { categoryPageDefinitions, recentProducts, seasonalProducts, type Product } from "@/lib/products";
 import { activeFilterCount, emptyFilters, filterHref, matchesFilters, type ProductFilters } from "@/lib/product-filters";
 
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return <Image src={`/images/${name}.svg`} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
 }
-
-const categories = [
-  { name: "Puzzles", slug: "puzzles", image: "puzzles" },
-  { name: "Books", slug: "books", image: "books" },
-  { name: "Soft toys", slug: "soft-toys", image: "soft-toys" },
-  { name: "More", slug: "more", image: "more" },
-];
 
 export default function HomeScreen({ initialFilters, initialQuery }: { initialFilters: ProductFilters; initialQuery: string }) {
   const router = useRouter();
@@ -84,7 +77,7 @@ export default function HomeScreen({ initialFilters, initialQuery }: { initialFi
 
       {menuOpen && <button onClick={() => { setFiltersOpen(!filtersOpen); setMenuOpen(false); }} className="m-4 rounded-lg bg-gray-50 px-4 py-3 text-sm">Sort and favorites</button>}
 
-      <main id="main-content" className="space-y-4 px-4 pt-4 pb-28">
+      <main id="main-content" className="space-y-4 px-4 pt-4 pb-[88px]">
         {filterCount > 0 && <div role="status" className="flex items-center justify-between rounded-xl bg-fuchsia-50 px-4 py-3 text-sm text-brand"><Link href={filtersLink}>{filterCount} {filterCount === 1 ? "filter" : "filters"} applied</Link><button onClick={reset} className="underline">Clear all</button></div>}
         <div role="search" className="relative flex h-[46px] items-center rounded-xl bg-gray-200">
           <span className="pointer-events-none absolute left-4"><Icon name="search" size={18} /></span>
@@ -100,8 +93,8 @@ export default function HomeScreen({ initialFilters, initialQuery }: { initialFi
         </section>
 
         <section aria-labelledby="category-heading" className="pt-2">
-          <div className="mb-4 flex items-center justify-between gap-2"><h2 id="category-heading" className="text-[clamp(20px,5.8vw,24px)] font-medium">Browse by Category</h2><Link href={filtersLink} className="flex min-h-11 shrink-0 items-center text-base text-brand">View All</Link></div>
-          {categories.length ? <div className="category-scroll flex gap-0 overflow-x-auto pb-2">{categories.map(item => <Link key={item.name} href={`/category/${item.slug}`} className="flex w-[103px] shrink-0 flex-col items-center gap-2 pb-2 text-base font-medium"><SafeImage src={`/images/${item.image}.png`} alt="" width={80} height={80} sizes="80px" className="size-20 rounded-xl" /><span>{item.name}</span></Link>)}</div> : <EmptyState compact title="No categories yet" message="Categories will appear here soon." />}
+          <div className="mb-4 flex items-center justify-between gap-2"><h2 id="category-heading" className="text-[clamp(20px,5.8vw,24px)] font-medium">Browse by Category</h2><Link href="/categories" className="flex min-h-11 shrink-0 items-center text-base text-brand">View all</Link></div>
+          <div className="category-scroll flex gap-0 overflow-x-auto pb-2">{categoryPageDefinitions.map(item => <Link key={item.slug} href={`/category/${item.slug}`} className="flex w-[103px] shrink-0 flex-col items-center gap-2 pb-2 text-base font-medium"><SafeImage src={item.image} alt="" width={80} height={80} sizes="80px" className="size-20 rounded-xl" /><span className="text-center">{item.title}</span></Link>)}</div>
         </section>
         {(savedOnly || query) && <p role="status" className="text-sm text-gray-600">{savedOnly ? "Saved favorites" : "Search results"}{query && ` for “${query}”`}<button onClick={reset} className="ml-3 text-brand underline">Clear</button></p>}
         {nothingMatches

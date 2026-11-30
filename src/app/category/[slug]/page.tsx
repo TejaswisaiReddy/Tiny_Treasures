@@ -11,5 +11,5 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const category = getCategoryPage(slug);
   if (!category) notFound();
 
-  return <CategoryListingScreen title={category.title} products={category.products} />;
+  return <CategoryListingScreen title={category.title} slug={slug} products={category.products} />;
 }

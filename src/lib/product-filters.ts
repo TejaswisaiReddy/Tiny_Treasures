@@ -1,10 +1,10 @@
 import type { Product } from "./products";
 
 export const filterOptions = {
-  categories: ["Clothes", "Toys", "Baby Gear", "Books", "Puzzles", "Accessories"],
+  categories: ["Clothes", "Shoes", "Outerwear", "Baby Gear", "Toys", "Books", "Puzzles", "Soft toys", "Outdoor", "Furniture", "Accessories"],
   ages: ["0–3M", "3–6M", "6–12M", "1–2Y", "2–3Y", "3–4Y", "4–5Y"],
   sizes: ["50-56cm", "62-68cm", "74-80cm", "86-92cm", "98-104cm", "110-116cm"],
-  conditions: ["Like new", "Good", "Fair"],
+  conditions: ["Like new", "Very good", "Good", "Fair"],
   brands: ["Zara Kids", "H&M", "Reima", "Kappahl", "Gap Kids"],
 };
 
@@ -69,7 +69,7 @@ export function activeFilterCount(filters: ProductFilters) {
 
 // Choices within a group are OR; different groups are combined with AND.
 export function matchesFilters(product: Product, filters: ProductFilters) {
-  const category = product.category === "Clothing" ? "Clothes" : product.category === "Soft toys" ? "Toys" : product.category;
+  const category = product.category === "Clothing" ? "Clothes" : product.category === "Baby gear" ? "Baby Gear" : product.category;
   const height = Number(product.size);
   return (!filters.categories.length || filters.categories.includes(category))
     && (!filters.ages.length || Boolean(product.ageGroup && filters.ages.includes(product.ageGroup)))

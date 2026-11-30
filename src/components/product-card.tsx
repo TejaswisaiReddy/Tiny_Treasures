@@ -20,8 +20,7 @@ export function ProductCard({ product, saved, onToggle, returnTo = "/" }: { prod
         <div className="flex items-center gap-1 pt-1 text-gray-600">
           <Image src="/images/location.svg" alt="" width={8} height={10} />
           <span className="text-sm">{product.location}</span>
-          <Image src="/images/star.png" alt="" width={8} height={10} />
-          <span className="text-[10px]"><span className="sr-only">Seller rating </span>{product.rating}</span>
+          {product.rating && <><Image src="/images/star.png" alt="" width={8} height={10} /><span className="text-[10px]"><span className="sr-only">Seller rating </span>{product.rating}</span></>}
         </div>
       </div>
       </Link>

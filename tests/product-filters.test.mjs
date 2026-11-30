@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { emptyFilters, parseFilters, filterHref, matchesFilters } from "../src/lib/product-filters.ts";
-import { categoryProducts, getCategoryPage, productImageSrc } from "../src/lib/products.ts";
+import { allProducts, categoryPageDefinitions, categoryProducts, getCategoryPage, productImageSrc } from "../src/lib/products.ts";
 
 test("filter URLs preserve multiple choices, prices, and search text", () => {
   const filters = { ...emptyFilters(), categories: ["Clothes", "Books"], ages: ["3–6M"], brands: ["H&M"], minPrice: 10, maxPrice: 30 };
@@ -36,13 +36,26 @@ test("choices within groups use OR, groups use AND, and unknown fields do not ma
   assert.equal(matchesFilters(product, emptyFilters()), true);
 });
 
-test("category pages include four sample items each and use image fallbacks until photos exist", () => {
-  for (const [slug, title] of [["books", "Books"], ["puzzles", "Puzzles"], ["soft-toys", "Soft toys"], ["more", "More"]]) {
-    const category = getCategoryPage(slug);
-    assert.equal(category.title, title);
+test("all ten category pages have four sample listings with safe image fallbacks", () => {
+  for (const definition of categoryPageDefinitions) {
+    const category = getCategoryPage(definition.slug);
+    assert.equal(category.title, definition.title);
     assert.equal(category.products.length, 4);
-    assert.equal(category.products.every(product => productImageSrc(product) === undefined), true);
+    assert.equal(category.products.some(product => productImageSrc(product) === undefined), true);
   }
   assert.equal(getCategoryPage("unknown"), undefined);
-  assert.equal(categoryProducts.length, 16);
+  assert.equal(categoryProducts.length, 40);
+});
+
+test("sample listings use the requested locations and optional one-decimal ratings", () => {
+  const locations = new Set(allProducts.map(product => product.location));
+  for (const location of ["Helsinki", "Espoo", "Tampere", "Turku", "Oulu", "Vantaa", "Jyväskylä"]) {
+    assert.equal(locations.has(location), true);
+  }
+  assert.equal(allProducts.some(product => product.rating === undefined), true);
+  for (const product of allProducts) {
+    if (!product.rating) continue;
+    assert.match(product.rating, /^\d\.\d$/);
+    assert.ok(Number(product.rating) >= 4.2 && Number(product.rating) <= 5.0);
+  }
 });
