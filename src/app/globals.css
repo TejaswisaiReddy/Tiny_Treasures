@@ -2,11 +2,34 @@
 
 @theme inline {
   --color-brand: #941696;
+  /* Solid tints of brand, safe to use over photos and coloured backgrounds. */
+  --color-brand-50: #faf3fa;
+  --color-brand-100: #f4e8f5;
+  --color-brand-200: #ead0ea;
   --color-filter-border: #dc9fde;
   --color-ink: #1c1b1f;
   --font-sans: var(--font-roboto);
 }
 
+/* Product titles in cards and lists: at most 2 lines, with room for 2 even when the title is short. */
+@utility title-two-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 2lh;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* Names, locations and other single-line text: 1 line, then an ellipsis. */
+@utility one-line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Everything else wraps; long words break instead of running off the page. */
+body { overflow-wrap: break-word; }
 body { margin: 0; background: #f6f4f6; color: #1c1b1f; font-family: var(--font-roboto), Arial, sans-serif; }
 /* On wider screens the 430px app column sits on a soft branded backdrop so it reads as an intentional phone-sized layout. */
 @media (min-width: 640px) {

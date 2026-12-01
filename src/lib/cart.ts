@@ -39,5 +39,5 @@ export function getCartTotals(items: readonly { price: number; quantity: number 
 }
 
 export function formatCartPrice(cents: number) {
-  return `€ ${(cents / 100).toFixed(2)}`;
+  return `€${(cents / 100).toFixed(2)}`;
 }

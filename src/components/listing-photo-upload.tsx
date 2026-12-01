@@ -52,7 +52,7 @@ export function ListingPhotoUpload({ photos, error, onChange, onBusyChange }: Ph
               <Image src={photo.src} alt={`Item photo ${index + 1}: ${photo.name}`} width={160} height={160} unoptimized className="aspect-square w-full object-cover" />
               <button type="button" aria-label={`Remove photo ${index + 1}`} disabled={busy}
                 onClick={() => { onChange(photos.filter(item => item.id !== photo.id)); setNotice(`Photo ${index + 1} removed.`); }}
-                className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-bl-xl bg-white/95 hover:bg-fuchsia-50 disabled:opacity-50">
+                className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-bl-xl bg-white/95 hover:bg-brand-50 disabled:opacity-50">
                 <Image src="/images/sell/close.svg" alt="" width={14} height={14} className="size-3.5" />
               </button>
               {index === 0 && <span className="absolute bottom-0 left-0 rounded-tr-lg bg-brand px-2 py-1 text-xs text-white">Cover</span>}

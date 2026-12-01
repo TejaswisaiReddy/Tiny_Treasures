@@ -18,14 +18,14 @@ export default function OrderConfirmationScreen() {
         <section className="relative text-center" aria-labelledby="confirmation-title">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 top-0 h-36">
             <span className="absolute top-0 left-[15%] size-1.5 rounded-full bg-brand" />
-            <span className="absolute top-1 left-[54%] size-1 rounded-full bg-purple-100" />
-            <span className="absolute top-10 right-[12%] size-1 rounded-full bg-lime-600" />
+            <span className="absolute top-1 left-[54%] size-1 rounded-full bg-brand/10" />
+            <span className="absolute top-10 right-[12%] size-1 rounded-full bg-[#54DC2F]" />
             <span className="absolute top-12 right-[5%] size-2 rounded-full bg-brand" />
-            <span className="absolute top-24 right-[7%] size-1.5 rounded-full bg-lime-300" />
+            <span className="absolute top-24 right-[7%] size-1.5 rounded-full bg-[#54DC2F]/60" />
             <span className="absolute top-32 left-0 size-1.5 rounded-full bg-gray-500" />
           </div>
-          <div className="mx-auto flex size-24 items-center justify-center rounded-full bg-[#e8f6e8]">
-            <span className="flex size-16 items-center justify-center rounded-full bg-[#45d62c] text-white"><OrderIcon name="check" size={38} /></span>
+          <div className="mx-auto flex size-24 items-center justify-center rounded-full bg-[#54DC2F]/15">
+            <span className="flex size-16 items-center justify-center rounded-full bg-[#54DC2F] text-ink"><OrderIcon name="check" size={38} /></span>
           </div>
           <h1 id="confirmation-title" className="mt-5 text-2xl font-semibold">Order Confirmed!</h1>
           <p className="mx-auto mt-2 max-w-[300px] text-sm leading-5 text-gray-600">Thank you for giving these treasures a new home.</p>
@@ -54,7 +54,7 @@ export default function OrderConfirmationScreen() {
 
         <div className="mt-auto space-y-3 pt-16">
           <Link href="/order-tracking" className="flex min-h-14 items-center justify-center rounded-xl bg-brand px-4 py-3 text-lg font-medium text-white hover:bg-brand/90">View Order Tracking</Link>
-          <Link href="/" className="flex min-h-14 items-center justify-center rounded-xl border-2 border-brand px-4 py-3 text-lg font-medium text-brand hover:bg-fuchsia-50">Continue Shopping</Link>
+          <Link href="/" className="flex min-h-14 items-center justify-center rounded-xl border-2 border-brand px-4 py-3 text-lg font-medium text-brand hover:bg-brand-50">Continue Shopping</Link>
         </div>
         <p className="mt-8 flex items-center justify-center gap-2 text-center text-xs leading-5 text-gray-500"><OrderIcon name="shield" size={16} />Tiny Treasures · Order preview</p>
       </main>

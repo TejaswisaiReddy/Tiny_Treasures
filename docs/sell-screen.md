@@ -19,7 +19,7 @@ Open `/sell`, or choose **Sell** in the bottom navigation.
 - Give every field a 12px corner radius, purple border and minimum 48px height. Labels and inputs are 16px, and help text is 12px for readability.
 - Render one dropdown arrow instead of the two overlapping arrows in the design.
 - Use the existing Home / Search / Sell / Chat / Profile navigation, including every icon and a visible active Sell state.
-- Match the grey 160px photo area and solid purple 60px AI button. Keep the explicit coming-soon explanation because AI suggestions are not connected.
+- Match the grey 160px photo area and solid purple 60px AI button. After a photo is added, the button simulates AI for 2.5 seconds and fills in sample suggestions. No photo is analysed. Open `/sell?fail=1` to see the upload failure.
 - Use the current Figma photo and dropdown assets, with the dropdown SVG at its original 21px dimensions.
 - Add the missing condition selector, reuse the filter options, and require a size only for clothes/accessories.
 - Add associated labels, required markers, error messages, keyboard focus and space above the fixed navigation.

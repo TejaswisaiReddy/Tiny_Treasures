@@ -1,9 +1,24 @@
-import type { ListingPhoto } from "@/lib/listing";
+import type { ListingDraft, ListingPhoto } from "@/lib/listing";
+import { getItemDetails, productImageSrc } from "@/lib/products";
+
+// Build the sample from the real sample product so its details always match.
+const sampleItem = getItemDetails("hm-jumpsuit")!;
+
+export const sampleListing: ListingDraft = {
+  title: sampleItem.product.name,
+  price: String(sampleItem.product.price),
+  category: "Clothes",
+  size: sampleItem.product.size,
+  condition: sampleItem.product.condition,
+  description: sampleItem.description,
+  brand: "H&M",
+  color: sampleItem.color,
+};
 
 export const sampleListingPhoto: ListingPhoto = {
   id: "sample-jumpsuit",
   name: "Sample jumpsuit",
-  src: "/images/item/hm-jumpsuit.png",
+  src: productImageSrc(sampleItem.product)!,
 };
 
 export function checkPhoto(src: string): Promise<{ width: number; height: number }> {

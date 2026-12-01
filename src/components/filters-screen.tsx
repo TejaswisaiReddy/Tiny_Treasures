@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { FilterChipGroup } from "@/components/filter-chip-group";
 import { emptyFilters, filterHref, filterOptions, type FilterGroup, type ProductFilters } from "@/lib/product-filters";
+import { PageHeader } from "@/components/page-header";
 
 type FiltersScreenProps = { initialFilters: ProductFilters; query: string };
 
@@ -51,13 +51,9 @@ export default function FiltersScreen({ initialFilters, query }: FiltersScreenPr
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-white shadow-sm">
-      <header className="sticky top-0 z-20 grid h-16 grid-cols-[1fr_auto_1fr] items-center border-b border-gray-200 bg-white px-4">
-        <Link href={filterHref("/", initialFilters, query)} aria-label="Back without applying changes" className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50">
-          <Image src="/images/back.svg" alt="" width={24} height={24} />
-        </Link>
-        <h1 className="text-xl font-medium text-brand">Filters</h1>
-        <button type="button" onClick={reset} className="min-h-11 justify-self-end px-1 text-sm text-brand hover:underline">Reset</button>
-      </header>
+      <PageHeader title="Filters" backHref={filterHref("/", initialFilters, query)} backLabel="Back without applying changes">
+        <button type="button" onClick={reset} className="min-h-11 px-1 text-sm text-brand hover:underline">Reset</button>
+      </PageHeader>
 
       <form onSubmit={apply}>
         <main className="space-y-4 p-4 pb-[calc(120px+env(safe-area-inset-bottom))]">
@@ -78,7 +74,7 @@ export default function FiltersScreen({ initialFilters, query }: FiltersScreenPr
                   <label htmlFor={field.id} className="mb-1 block text-sm text-gray-500">{field.label}</label>
                   <div className="relative">
                     <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-600">€</span>
-                    <input id={field.id} type="number" inputMode="decimal" min={0} max={10000} step="0.01" value={field.value} onChange={event => field.update(event.target.value)} placeholder={field.placeholder} aria-invalid={Boolean(priceError)} aria-describedby={priceError ? "price-error" : undefined} className="h-10 w-full rounded-xl border border-filter-border bg-white pr-3 pl-7 text-base text-gray-600" />
+                    <input id={field.id} type="number" inputMode="decimal" min={0} max={10000} step="0.01" value={field.value} onChange={event => field.update(event.target.value)} placeholder={field.placeholder} aria-invalid={Boolean(priceError)} aria-describedby={priceError ? "price-error" : undefined} className="h-10 w-full rounded-xl border border-filter-border bg-white pr-3 pl-7 text-base text-gray-600 placeholder:text-gray-600" />
                   </div>
                 </div>
               ))}
@@ -97,8 +93,8 @@ export default function FiltersScreen({ initialFilters, query }: FiltersScreenPr
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {/* Keep selected brands visible even while searching for another brand. */}
-              {filters.brands.map(brand => <button key={brand} type="button" aria-label={`Remove ${brand}`} aria-pressed="true" onClick={() => toggle("brands", brand)} className="flex min-h-9 items-center gap-1 rounded-full border border-filter-border px-3.5 py-1.5 text-sm text-brand hover:bg-fuchsia-50">{brand}<Image src="/images/remove-brand.svg" alt="" width={14} height={14} /></button>)}
-              {brands.filter(brand => !filters.brands.includes(brand)).map(brand => <button key={brand} type="button" aria-pressed="false" onClick={() => toggle("brands", brand)} className="min-h-9 rounded-full px-2 py-1 text-sm text-gray-600 hover:bg-fuchsia-50 hover:text-brand">{brand}</button>)}
+              {filters.brands.map(brand => <button key={brand} type="button" aria-label={`Remove ${brand}`} aria-pressed="true" onClick={() => toggle("brands", brand)} className="flex min-h-9 max-w-full items-center gap-1 rounded-full border border-filter-border px-3.5 py-1.5 text-sm text-brand hover:bg-brand-50"><span className="min-w-0">{brand}</span><Image src="/images/remove-brand.svg" alt="" width={14} height={14} className="shrink-0" /></button>)}
+              {brands.filter(brand => !filters.brands.includes(brand)).map(brand => <button key={brand} type="button" aria-pressed="false" onClick={() => toggle("brands", brand)} className="min-h-9 max-w-full rounded-full px-2 py-1 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand">{brand}</button>)}
             </div>
             {brands.length === 0 && <p role="status" className="py-2 text-sm text-gray-500">No brands match “{brandSearch}”.</p>}
           </section>
@@ -106,7 +102,7 @@ export default function FiltersScreen({ initialFilters, query }: FiltersScreenPr
         </main>
 
         <footer className="fixed bottom-0 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 bg-white px-4 pt-2 pb-[calc(21px+env(safe-area-inset-bottom))]">
-          <button type="submit" disabled={Boolean(priceError)} className="h-[60px] w-full rounded-xl bg-brand text-2xl font-medium text-white shadow-sm transition-colors hover:bg-[#7a127c] disabled:cursor-not-allowed disabled:opacity-50">Apply filters</button>
+          <button type="submit" disabled={Boolean(priceError)} className="h-[60px] w-full rounded-xl bg-brand text-2xl font-medium text-white shadow-sm transition-colors hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-50">Apply filters</button>
         </footer>
       </form>
     </div>

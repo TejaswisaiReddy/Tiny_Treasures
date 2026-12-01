@@ -8,27 +8,25 @@ import { CartOrderSummary } from "@/components/cart-order-summary";
 import { CheckoutIcon } from "@/components/checkout-icon";
 import { CheckoutContactDialog, sampleCheckoutContact } from "@/components/checkout-contact-dialog";
 import { CheckoutPaymentMethods, paymentMethods, type PaymentMethod } from "@/components/checkout-payment-methods";
+import { PageHeader } from "@/components/page-header";
 import { SafeImage } from "@/components/safe-image";
 import { ItemDialog } from "@/components/item-dialog";
 import { useOrderPreview } from "@/components/order-preview-provider";
 import { formatCartPrice, getCartTotals, type DeliveryMethod } from "@/lib/cart";
 import { productImageSrc } from "@/lib/products";
+import { ProductTags } from "@/components/product-tags";
 
 type CheckoutDialog = "info" | "contact" | "payment" | "terms" | "protection" | null;
 
 function CheckoutItem({ product, quantity }: CartItem) {
-  // Use the design's thumbnail for its sample jumpsuit; other items keep their own image.
-  const photo = product.id === "hm-jumpsuit" ? "/images/checkout/jumpsuit.png" : productImageSrc(product);
+  const photo = productImageSrc(product);
   return (
     <article className="flex items-center gap-4 rounded-xl border border-gray-200 p-4">
       <SafeImage src={photo} alt={product.name} width={80} height={80} className="size-20 rounded-xl bg-gray-100" />
       <div className="min-w-0 flex-1 space-y-1">
         <p className="text-xs text-brand min-[380px]:text-sm">ITEM DETAILS</p>
-        <h3 className="break-words text-xl font-medium leading-6">{product.name}</h3>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <p className="text-sm text-gray-600">Size {product.size}</p>
-          <span className="navigation inline-flex max-w-full items-center gap-1 rounded-xl bg-[#54dc2f]/20 px-2 py-1 text-xs font-semibold leading-4"><CheckoutIcon name="condition" />{product.condition}</span>
-        </div>
+        <h3 className="title-two-lines text-xl font-medium leading-6">{product.name}</h3>
+        <ProductTags product={product} />
         <p className="text-xs text-gray-600">Qty {quantity} · {formatCartPrice(Math.round(product.price * 100) * quantity)}</p>
       </div>
     </article>
@@ -62,10 +60,9 @@ export default function CheckoutScreen() {
   return (
     <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-white shadow-sm">
       <a href="#checkout-content" className="sr-only focus:not-sr-only focus:block focus:p-3">Skip to checkout</a>
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-3">
-        <div className="flex items-center gap-2"><Link href="/cart" aria-label="Back to cart" className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><CheckoutIcon name="back" /></Link><h1 className="navigation text-xl font-bold text-brand">Payment</h1></div>
+      <PageHeader title="Payment" backHref="/cart" backLabel="Back to cart">
         <button type="button" aria-label="Checkout information" onClick={() => setDialog("info")} className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><CheckoutIcon name="info" /></button>
-      </header>
+      </PageHeader>
 
       <main id="checkout-content" className="space-y-6 px-4 pt-4 pb-[calc(180px+env(safe-area-inset-bottom))]">
         {items.length === 0 ? (
@@ -79,7 +76,7 @@ export default function CheckoutScreen() {
             <h2 id="checkout-items-title" className="sr-only">Your order, {totals.itemCount} items</h2>
             {items.slice(0, 1).map(item => <CheckoutItem key={item.product.id} {...item} />)}
             {items.length > 1 && <>
-              <button type="button" aria-expanded={showAllItems} aria-controls="checkout-more-items" onClick={() => setShowAllItems(!showAllItems)} className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-1 text-sm text-brand hover:bg-fuchsia-50"><span>{showAllItems ? "Hide additional items" : `Show ${items.length - 1} more ${items.length === 2 ? "item" : "items"}`}</span><span>{totals.itemCount} in total</span></button>
+              <button type="button" aria-expanded={showAllItems} aria-controls="checkout-more-items" onClick={() => setShowAllItems(!showAllItems)} className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-1 text-sm text-brand hover:bg-brand-50"><span>{showAllItems ? "Hide additional items" : `Show ${items.length - 1} more ${items.length === 2 ? "item" : "items"}`}</span><span>{totals.itemCount} in total</span></button>
               <div id="checkout-more-items" hidden={!showAllItems} className="space-y-3">{items.slice(1).map(item => <CheckoutItem key={item.product.id} {...item} />)}</div>
             </>}
             <div className="rounded-xl bg-brand p-4 text-white" role="status" aria-live="polite" aria-atomic="true">
@@ -130,7 +127,7 @@ export default function CheckoutScreen() {
       {dialog === "contact" && <CheckoutContactDialog initial={contact} deliveryMethod={delivery} onClose={() => setDialog(null)} onSave={next => { setContact(next); setNotice("Details updated for this preview."); setDialog(null); }} />}
       {dialog && dialog !== "contact" && <ItemDialog title={titles[dialog]} onClose={() => setDialog(null)}>
         {dialog === "info" && <div className="space-y-3 text-sm leading-6 text-gray-600"><p>This is a frontend checkout demo. The card and contact details are examples.</p><p>The items and quantities come from your cart. Pickup is free; delivery uses the same €4.90 shipping estimate as the cart. The sample service fee is €2.45 per order.</p><p>No card information is collected, no order is placed, and nothing is charged. Changes to payment and contact details reset when you leave this page.</p></div>}
-        {dialog === "payment" && <div className="space-y-4"><p className="rounded-xl bg-fuchsia-50 p-3 text-sm leading-6 text-brand">This is a preview. No payment has been taken and no order has been placed.</p><dl className="space-y-2 text-sm"><div className="flex justify-between gap-3"><dt>Payment method</dt><dd>{paymentLabel}</dd></div><div className="flex justify-between gap-3"><dt>Delivery method</dt><dd>{delivery === "pickup" ? "Pickup" : "Delivery"}</dd></div></dl>{priceBreakdown()}<button type="button" onClick={showConfirmation} className="min-h-12 w-full rounded-xl bg-brand px-4 py-3 text-white">View demo confirmation</button><button type="button" onClick={() => setDialog(null)} className="min-h-11 w-full rounded-xl border border-filter-border px-4 py-2 text-brand">Back to checkout</button></div>}
+        {dialog === "payment" && <div className="space-y-4"><p className="rounded-xl bg-brand/5 p-3 text-sm leading-6 text-brand">This is a preview. No payment has been taken and no order has been placed.</p><dl className="space-y-2 text-sm"><div className="flex justify-between gap-3"><dt>Payment method</dt><dd>{paymentLabel}</dd></div><div className="flex justify-between gap-3"><dt>Delivery method</dt><dd>{delivery === "pickup" ? "Pickup" : "Delivery"}</dd></div></dl>{priceBreakdown()}<button type="button" onClick={showConfirmation} className="min-h-12 w-full rounded-xl bg-brand px-4 py-3 text-white">View demo confirmation</button><button type="button" onClick={() => setDialog(null)} className="min-h-11 w-full rounded-xl border border-filter-border px-4 py-2 text-brand">Back to checkout</button></div>}
         {dialog === "terms" && <p className="text-sm leading-6 text-gray-600">Checkout is currently a preview. Terms for real purchases will be provided before payments are enabled. This demo does not create a purchase agreement.</p>}
         {dialog === "protection" && <p className="text-sm leading-6 text-gray-600">Buyer protection is planned for a future version. No payment processing, refund service or buyer protection is active in this demo.</p>}
       </ItemDialog>}

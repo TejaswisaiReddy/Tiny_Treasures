@@ -1,5 +1,6 @@
-import { conditionDescriptions, conditionTone } from "@/lib/listing-presentation";
+import { ConditionPill } from "@/components/condition-pill";
+import { conditionDescriptions } from "@/lib/listing-presentation";
 
 export function ListingCondition({ condition }: { condition: string }) {
-  return <span title={conditionDescriptions[condition]} className={`inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${conditionTone(condition)}`}>{condition || "Choose condition"}</span>;
+  return <span className="inline-flex max-w-full" title={conditionDescriptions[condition]}><ConditionPill condition={condition} /></span>;
 }
