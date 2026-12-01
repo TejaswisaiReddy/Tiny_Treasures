@@ -50,7 +50,7 @@ export function CheckoutPaymentMethods({ selected, onChange }: { selected: Payme
           </div>
         ))}
       </div>
-      {selected !== "card" && <p role="status" className="mt-3 rounded-xl bg-fuchsia-50 p-3 text-sm leading-5 text-brand">{selected === "mobile" ? "Mobile pay" : "Apple Pay"} selected for this preview. A payment provider will be connected later.</p>}
+      {selected !== "card" && <p role="status" className="mt-3 rounded-xl bg-brand/5 p-3 text-sm leading-5 text-brand">{selected === "mobile" ? "Mobile pay" : "Apple Pay"} selected for this preview. A payment provider will be connected later.</p>}
     </fieldset>
   );
 }

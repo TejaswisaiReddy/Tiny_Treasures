@@ -6,6 +6,8 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { ItemDialog } from "@/components/item-dialog";
 import { parseProfile, profileKey, type LocalProfile } from "@/lib/profile";
+import { PageHeader } from "@/components/page-header";
+import { VerificationMark, VerifiedParentBadge, VerifiedSeal } from "@/components/verification-mark";
 
 const changeEvent = "tiny-profile-changed";
 function subscribe(callback: () => void) {
@@ -44,31 +46,40 @@ export default function ProfileScreen() {
     catch { setSaveError("Could not save. Your browser storage may be full or unavailable. Your changes are still here."); }
   }
 
-  return <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-[#faf9fb] shadow-sm">
-    <header className="flex h-16 items-center justify-between bg-white px-4"><Link href="/" className="text-lg font-semibold text-brand">Tiny Treasures</Link><button type="button" aria-label="Notifications" onClick={() => setDialog("notifications")} className="flex size-11 items-center justify-center rounded-full hover:bg-purple-50"><Image src="/images/bell.svg" alt="" width={20} height={20} /></button></header>
+  return <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-gray-50 shadow-sm">
+    <PageHeader title="Profile" backHref="/" backLabel="Back to home"><button type="button" aria-label="Notifications" onClick={() => setDialog("notifications")} className="flex size-11 items-center justify-center rounded-full hover:bg-brand-50"><Image src="/images/bell.svg" alt="" width={20} height={20} /></button></PageHeader>
     <main className="pb-24">
-      <section aria-labelledby="profile-name" className="bg-gradient-to-b from-[#eee5f4] to-[#f7f2fa] px-6 pt-7 pb-10 text-center">
-        <div className="relative mx-auto w-fit"><Image src="/images/item/seller-aisha.png" alt="Profile avatar" width={80} height={80} priority className="size-20 rounded-full border-4 border-white object-cover shadow-sm" /><span className="absolute right-0 bottom-0 flex size-7 items-center justify-center rounded-full bg-white"><Image src="/images/item/verified.svg" alt="Sample verified profile" width={20} height={20} /></span></div>
-        <h1 id="profile-name" className="mt-3 break-words text-2xl font-semibold text-[#382640]">{profile.name}</h1>
+      <section aria-labelledby="profile-name" className="bg-gradient-to-b from-brand/10 to-brand/5 px-6 pt-7 pb-10 text-center">
+        <div className="relative mx-auto w-fit"><Image src="/images/item/seller-aisha.png" alt="Profile avatar" width={80} height={80} priority className="size-20 rounded-full border-4 border-white object-cover shadow-sm" /><span className="absolute right-0 bottom-0 flex size-7 items-center justify-center rounded-full bg-white"><VerifiedSeal /></span></div>
+        <h2 id="profile-name" className="mt-3 break-words text-2xl font-semibold text-ink">{profile.name}</h2>
         <p className="mt-1 text-sm text-gray-600">{profile.children.length ? `Parent of ${profile.children.length} · ${profile.children.map(child => child.age).join(" & ")}` : "A little less new. A little more loved."}</p>
-        <p className="mt-1 text-xs text-gray-500">{profile.location}</p>
-        <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/90 px-3 py-1 text-xs font-medium text-emerald-800"><ProfileIcon kind="shield" />Verified Parent · Demo</span>
+        <p className="one-line mt-1 text-xs text-gray-500">{profile.location}</p>
+        <span className="mt-3 inline-flex"><VerifiedParentBadge /></span>
         {profile.bio && <p className="mx-auto mt-3 max-w-[290px] break-words text-sm leading-5 text-gray-600">{profile.bio}</p>}
       </section>
       <div className="space-y-4 px-4">
-        <button type="button" onClick={() => open("children")} className="relative -mt-5 flex min-h-[88px] w-full items-center gap-3 rounded-2xl border border-[#ebe4ef] bg-white p-4 text-left shadow-sm"><span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-purple-50 text-brand"><ProfileIcon kind="children" /></span><span className="flex-1"><span className="block font-medium">Child Profiles</span><span className="mt-1 block text-xs leading-4 text-gray-500">Ages and profiles for your little ones</span></span><span aria-hidden="true" className="text-xl text-gray-400">›</span></button>
+        <button type="button" onClick={() => open("children")} className="relative -mt-5 flex min-h-[88px] w-full items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-left shadow-sm"><span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/5 text-brand"><ProfileIcon kind="children" /></span><span className="flex-1"><span className="block font-medium">Child Profiles</span><span className="mt-1 block text-xs leading-4 text-gray-500">Ages and profiles for your little ones</span></span><span aria-hidden="true" className="text-xl text-gray-600">›</span></button>
         <button type="button" onClick={() => open("manage")} className={primary}><ProfileIcon kind="edit" />Manage My Profile</button>
-        <section aria-labelledby="trust-heading" className="rounded-2xl border border-[#ebe4ef] bg-white p-4">
-          <div className="flex items-center justify-between gap-3"><h2 id="trust-heading" className="flex items-center gap-2 font-medium"><span className="text-brand"><ProfileIcon kind="shield" /></span>Parent Trust Score</h2><span className="text-lg font-semibold text-brand">4.9<span className="text-xs font-normal text-gray-400"> / 5</span></span></div>
-          <p aria-label="4.9 out of 5 stars" className="mt-2 tracking-widest text-amber-500">★★★★★</p>
+        <section aria-labelledby="trust-heading" className="rounded-2xl border border-gray-200 bg-white p-4">
+          <div className="flex items-center justify-between gap-3"><h2 id="trust-heading" className="flex items-center gap-2 font-medium"><span className="text-brand"><ProfileIcon kind="shield" /></span>Parent Trust Score</h2><span className="text-lg font-semibold text-brand">4.9<span className="text-xs font-normal text-gray-600"> / 5</span></span></div>
+          <p aria-label="4.9 out of 5 stars" className="mt-2 tracking-widest text-[#EE7C11]">★★★★★</p>
           <p className="mt-1 text-xs text-gray-500">Sample activity and reviews</p>
-          <dl className="mt-3 divide-y divide-gray-100 text-sm">{[["Parent verified", "Verified"], ["Phone verified", "Verified"], ["Email verified", "Verified"], ["Items sold", "23"], ["Items bought", "18"], ["Cleanliness rating", "5 / 5"], ["Response time", "Within 1 hour"]].map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 py-2.5"><dt className="text-gray-500">{label}</dt><dd className={value === "Verified" ? "text-xs font-medium text-emerald-700" : "text-sm font-medium text-gray-700"}>{value === "Verified" ? "✓ Verified" : value}</dd></div>)}</dl>
+          <dl className="mt-3 divide-y divide-gray-100 text-sm">
+            {[["Parent verified", "Verified"], ["Phone verified", "Verified"], ["Email verified", "Verified"], ["Items sold", "23"], ["Items bought", "18"], ["Cleanliness rating", "5 / 5"], ["Response time", "Within 1 hour"]].map(([label, value]) =>
+              <div key={label} className="flex items-center justify-between gap-3 py-2.5">
+                <dt className="min-w-0 text-gray-500">{label}</dt>
+                <dd className={value === "Verified" ? "inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-brand" : "text-sm font-medium text-gray-700"}>
+                  {value === "Verified" ? <><VerificationMark size={16} /><span>Verified</span></> : value}
+                </dd>
+              </div>
+            )}
+          </dl>
         </section>
-        <section aria-labelledby="reviews-heading" className="space-y-3"><div className="flex items-center justify-between"><h2 id="reviews-heading" className="font-medium">Recent Reviews</h2><span className="text-xs text-gray-400">Sample reviews</span></div>{[{ text: "Items exactly as described. Very clean!", name: "Hanna", time: "2 days ago" }, { text: "Great seller, quick response!", name: "Mira", time: "1 week ago" }].map(review => <article key={review.name} className="rounded-xl border border-[#ebe4ef] bg-white p-4"><p aria-label="5 out of 5 stars" className="text-sm tracking-wide text-amber-500">★★★★★</p><p className="mt-2 text-sm leading-5 text-gray-700">“{review.text}”</p><p className="mt-2 text-xs text-gray-400">{review.name} · {review.time}</p></article>)}</section>
+        <section aria-labelledby="reviews-heading" className="space-y-3"><div className="flex items-center justify-between"><h2 id="reviews-heading" className="font-medium">Recent Reviews</h2><span className="text-xs text-gray-600">Sample reviews</span></div>{[{ text: "Items exactly as described. Very clean!", name: "Hanna", time: "2 days ago" }, { text: "Great seller, quick response!", name: "Mira", time: "1 week ago" }].map(review => <article key={review.name} className="rounded-xl border border-gray-200 bg-white p-4"><p aria-label="5 out of 5 stars" className="text-sm tracking-wide text-[#EE7C11]">★★★★★</p><p className="mt-2 text-sm leading-5 text-gray-700">“{review.text}”</p><p className="one-line mt-2 text-xs text-gray-600">{review.name} · {review.time}</p></article>)}</section>
         <button type="button" onClick={() => setDialog("trust")} className={primary}><ProfileIcon kind="shield" />Trust & Safety Center</button>
-        <Link href="/sell/batch" className="flex min-h-11 items-center justify-center rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-brand">List a few treasures</Link>
+        <Link href="/sell/batch" className="flex min-h-11 items-center justify-center rounded-xl border border-brand/20 bg-white px-4 py-3 text-sm font-medium text-brand">List a few treasures</Link>
         {notice && <p role="status" className="text-center text-sm text-brand">{notice}</p>}
-        <p className="text-center text-xs leading-5 text-gray-400">Demo profile · Edits are stored on this device.</p>
+        <p className="text-center text-xs leading-5 text-gray-600">Demo profile · Edits are stored on this device.</p>
       </div>
     </main>
     <BottomNavigation active="Profile" onUnavailable={() => {}} />

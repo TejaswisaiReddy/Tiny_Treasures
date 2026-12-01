@@ -8,6 +8,8 @@ import { useChat, type ChatMessage } from "@/components/chat-provider";
 import { SafeImage } from "@/components/safe-image";
 import { ItemDialog } from "@/components/item-dialog";
 import { productImageSrc, type ItemDetails, type Seller } from "@/lib/products";
+import { BackArrow } from "@/components/back-arrow";
+import { VerifiedSeal } from "@/components/verification-mark";
 
 function ChatIcon({ name, size = 20 }: { name: string; size?: number }) {
   return <Image src={`/images/chat/${name}.svg`} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
@@ -40,11 +42,11 @@ export default function ChatScreen({ item, seller }: { item: ItemDetails; seller
   const fileRef = useRef<HTMLInputElement>(null);
   const itemHref = `/items/${product.id}`;
   const sampleMessages: ChatMessage[] = [
-    { id: "sample-1", sender: "seller", text: "Hi! Thanks for your interest in the jumpsuit! It is in great condition.", time: "09:45 AM" },
+    { id: "sample-1", sender: "seller", text: `Hi! Thanks for your interest in the jumpsuit! It is in ${product.condition.toLowerCase()} condition.`, time: "09:45 AM" },
     { id: "sample-2", sender: "buyer", text: "Is this still available? What size is it? My daughter is 18 months old.", time: "09:48 AM" },
     { id: "sample-3", sender: "seller", text: `Yes, available! It is ${item.sizeLabel.toLowerCase()}. I can send measurements if that helps you check the fit.`, time: "09:50 AM" },
     { id: "sample-4", sender: "buyer", text: "Great! Any stains or damage I should know about?", time: "09:52 AM" },
-    { id: "sample-5", sender: "seller", text: "No stains! Washed only with fragrance-free baby detergent. It is in excellent condition.", time: "09:53 AM" },
+    { id: "sample-5", sender: "seller", text: `No stains! Washed only with fragrance-free baby detergent. It is in ${product.condition.toLowerCase()} condition.`, time: "09:53 AM" },
   ];
 
   useEffect(() => {
@@ -69,12 +71,12 @@ export default function ChatScreen({ item, seller }: { item: ItemDetails; seller
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-[430px] flex-col overflow-hidden bg-white shadow-sm">
-      <header className="flex min-h-16 shrink-0 items-center justify-between gap-1 border-b border-gray-200 bg-white px-2">
+      <header className="flex min-h-16 shrink-0 items-center justify-between gap-1 border-b border-gray-200 bg-white px-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Link href="/" aria-label="Back to browsing" className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/item/back.svg" alt="" width={16} height={16} /></Link>
+          <BackArrow href="/" label="Back to browsing" />
           <SafeImage src={seller.avatar} alt="" width={48} height={48} priority className="size-12 rounded-full border border-gray-200" />
           <div className="min-w-0">
-            <div className="flex items-center gap-1"><h1 className="truncate text-xl font-medium">{seller.name}</h1>{seller.verified && <Image src="/images/item/verified.svg" alt="Verified seller" width={22} height={21} />}</div>
+            <div className="flex items-center gap-1"><h1 className="one-line text-xl font-medium text-ink">{seller.name}</h1>{seller.verified && <VerifiedSeal />}</div>
             {seller.verified && <p className="whitespace-nowrap text-xs text-brand">Verified Parent</p>}
           </div>
         </div>
@@ -87,7 +89,7 @@ export default function ChatScreen({ item, seller }: { item: ItemDetails; seller
       <main ref={scrollRef} aria-label={`Conversation with ${seller.name}`} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-6">
         <section aria-label="Item being discussed" className="flex items-center gap-4 rounded-xl border border-gray-200 p-3">
           <SafeImage src={productImageSrc(product)} alt={product.name} width={64} height={64} className="size-16 rounded-lg" />
-          <div className="min-w-0 flex-1 text-sm"><h2 className="leading-5">{product.name}</h2><p className="text-brand">€{product.price.toFixed(2)}</p></div>
+          <div className="min-w-0 flex-1 text-sm"><h2 className="title-two-lines leading-5">{product.name}</h2><p className="text-brand">€{product.price.toFixed(2)}</p></div>
           <Link href={itemHref} aria-label={`View ${product.name}`} className="flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-brand px-4 text-base text-white hover:bg-brand/90">View</Link>
         </section>
 
@@ -99,7 +101,7 @@ export default function ChatScreen({ item, seller }: { item: ItemDetails; seller
       </main>
 
       <footer className="shrink-0 bg-white">
-        {photo && <div className="mx-4 mt-2 flex items-center gap-3 rounded-xl bg-gray-50 p-2"><Image src={photo.url} alt="Photo ready to add to the preview" unoptimized width={48} height={48} className="size-12 rounded-lg object-cover" /><p className="min-w-0 flex-1 truncate text-xs text-gray-600">{photo.name}</p><button type="button" onClick={removePhoto} className="min-h-11 px-2 text-sm text-brand">Remove</button></div>}
+        {photo && <div className="mx-4 mt-2 flex items-center gap-3 rounded-xl bg-gray-50 p-2"><Image src={photo.url} alt="Photo ready to add to the preview" unoptimized width={48} height={48} className="size-12 rounded-lg object-cover" /><p className="one-line flex-1 text-xs text-gray-600">{photo.name}</p><button type="button" onClick={removePhoto} className="min-h-11 shrink-0 px-2 text-sm text-brand">Remove</button></div>}
         {photoError && <p role="alert" className="px-4 pt-2 text-sm text-red-700">{photoError}</p>}
         <form onSubmit={submitMessage} aria-label="Compose a message" aria-describedby="chat-preview-note" className="flex items-center gap-1 px-3 py-3">
           <button type="button" aria-label="More conversation actions" onClick={() => setDialog("actions")} className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-gray-50"><ChatIcon name="add" size={36} /></button>

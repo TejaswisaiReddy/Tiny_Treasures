@@ -15,9 +15,9 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
       <p className="mt-2 max-w-[32ch] text-gray-600">We couldn’t load this page. Please try again, or head back to browse more treasures.</p>
       <div className="mt-6 flex w-full max-w-xs flex-col gap-3">
         <button type="button" onClick={() => retry()} className="min-h-12 rounded-xl bg-brand px-6 text-white hover:bg-brand/90">Try again</button>
-        <Link href="/" className="flex min-h-12 items-center justify-center rounded-xl border-2 border-brand px-6 text-brand hover:bg-fuchsia-50">Back to home</Link>
+        <Link href="/" className="flex min-h-12 items-center justify-center rounded-xl border-2 border-brand px-6 text-brand hover:bg-brand-50">Back to home</Link>
       </div>
-      {error.digest && <p className="mt-6 text-xs text-gray-400">Reference: {error.digest}</p>}
+      {error.digest && <p className="mt-6 text-xs text-gray-600">Reference: {error.digest}</p>}
     </main>
   );
 }

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { CartItemCard } from "@/components/cart-item-card";
 import { CartOrderSummary } from "@/components/cart-order-summary";
+import { PageHeader } from "@/components/page-header";
 import { useCart } from "@/components/cart-provider";
 import { ItemDialog } from "@/components/item-dialog";
 import { formatCartPrice, MAX_DEMO_QUANTITY } from "@/lib/cart";
@@ -23,11 +24,9 @@ export default function CartScreen() {
   return (
     <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-white shadow-sm">
       <a href="#cart-content" className="sr-only focus:not-sr-only focus:block focus:p-3">Skip to cart</a>
-      <header className="sticky top-0 z-20 grid h-16 grid-cols-[1fr_1.5fr_auto] items-center border-b border-gray-200 bg-white px-3">
-        <Link href="/" aria-label="Back to shopping" className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/cart/back.svg" alt="" width={32} height={32} className="size-8" /></Link>
-        <h1 className="navigation text-xl font-semibold text-brand">Cart</h1>
-        <div className="flex justify-end"><button type="button" aria-label="Cart information" onClick={() => setDialog("info")} className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/cart/info.svg" alt="" width={36} height={36} className="size-9" /></button><Link href="/" aria-label="Close cart" className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/cart/close.svg" alt="" width={30} height={30} className="size-[30px]" /></Link></div>
-      </header>
+      <PageHeader title="Cart" backHref="/" backLabel="Back to shopping">
+        <button type="button" aria-label="Cart information" onClick={() => setDialog("info")} className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/cart/info.svg" alt="" width={36} height={36} className="size-9" /></button><Link href="/" aria-label="Close cart" className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50"><Image src="/images/cart/close.svg" alt="" width={30} height={30} className="size-[30px]" /></Link>
+      </PageHeader>
 
       <main id="cart-content" className="px-4 pt-6 pb-[calc(88px+env(safe-area-inset-bottom))]">
         <section aria-labelledby="cart-selections-heading">
@@ -40,7 +39,7 @@ export default function CartScreen() {
 
         <div className="mt-6 space-y-2">
           <button type="button" onClick={() => router.push("/checkout")} disabled={!items.length} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-brand px-3 py-4 text-xl font-medium text-white shadow-md hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-40">Proceed to Checkout<Image src="/images/cart/arrow-right.svg" alt="" width={16} height={16} className="size-4 shrink-0" /></button>
-          <Link href="/" className="flex min-h-11 items-center justify-center rounded-lg text-sm text-brand hover:bg-fuchsia-50">Continue Shopping</Link>
+          <Link href="/" className="flex min-h-11 items-center justify-center rounded-lg text-sm text-brand hover:bg-brand-50">Continue Shopping</Link>
         </div>
         <p role="status" aria-live="polite" className="sr-only">{notice} Cart total: {formatCartPrice(totals.total)}.</p>
       </main>

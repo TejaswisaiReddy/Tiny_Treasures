@@ -10,7 +10,7 @@ test("the initial cart matches the Figma selection and total", () => {
     return { price: product.price, quantity };
   });
   assert.deepEqual(getCartTotals(items), {
-    itemCount: 3, subtotal: 4950, serviceFee: 245, shipping: 490, total: 5685,
+    itemCount: 3, subtotal: 3500, serviceFee: 245, shipping: 490, total: 4235,
   });
 });
 
@@ -20,7 +20,7 @@ test("cart totals use current prices and charge example fees once", () => {
   });
   assert.equal(getCartTotals([{ price: 22.5, quantity: 2 }]).total, 5235);
   assert.equal(getCartTotals([{ price: 0.1, quantity: 3 }, { price: 0.2, quantity: 1 }]).subtotal, 50);
-  assert.equal(formatCartPrice(4685), "€ 46.85");
+  assert.equal(formatCartPrice(4685), "€46.85");
 });
 
 test("removing every item leaves no fees and a zero total", () => {

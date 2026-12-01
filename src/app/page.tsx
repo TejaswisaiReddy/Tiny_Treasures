@@ -5,5 +5,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const params = await searchParams;
   const filters = parseFilters(params);
   const query = readQuery(params);
-  return <HomeScreen key={JSON.stringify([filters, query])} initialFilters={filters} initialQuery={query} />;
+  const searching = params.search === "1"; // The Search tab opens the home page with ?search=1.
+  return <HomeScreen key={JSON.stringify([filters, query, searching])} initialFilters={filters} initialQuery={query} initialSearching={searching} />;
 }

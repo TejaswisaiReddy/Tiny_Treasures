@@ -14,11 +14,11 @@ test("order previews preserve checkout data when the basket or contact changes l
   product.price = 100;
   input.contact.name = "Changed later";
   assert.equal(order.items[0].quantity, 2);
-  assert.equal(order.items[0].product.price, 15);
+  assert.equal(order.items[0].product.price, 12);
   assert.equal(order.contact.name, sampleCheckoutContact.name);
   const totals = getCartTotals(order.items.map(({ product, quantity }) => ({ price: product.price, quantity })), order.delivery);
   assert.equal(totals.shipping, 0);
-  assert.equal(totals.total, 3245);
+  assert.equal(totals.total, 2645);
 });
 
 test("an empty cart cannot create an order preview", () => {

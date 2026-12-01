@@ -8,6 +8,9 @@ import { EmptyState } from "@/components/empty-state";
 import { useFavorites } from "@/components/favorites-provider";
 import { SafeImage } from "@/components/safe-image";
 import { productImageSrc, type Product } from "@/lib/products";
+import { PageHeader } from "@/components/page-header";
+import { ColorSwatch } from "@/components/color-swatch";
+import { ProductTags } from "@/components/product-tags";
 
 type SortOrder = "newest" | "price-low" | "price-high";
 type PriceRange = "all" | "under-10" | "10-20" | "20-30" | "30-plus";
@@ -39,24 +42,23 @@ function isSortOrder(value: string): value is SortOrder {
 
 function CategoryProductCard({ product, saved, onToggle, slug }: { product: Product; saved: boolean; onToggle: () => void; slug: string }) {
   return <article className="relative min-w-0">
-    <Link href={`/items/${product.id}?from=${encodeURIComponent(`/category/${slug}`)}`} aria-label={`View ${product.name}`} className="block rounded-xl">
-      <div className="relative aspect-[184/192] overflow-hidden rounded-xl bg-stone-100">
-        <SafeImage src={productImageSrc(product)} alt={product.name} fill sizes="(max-width: 430px) 46vw, 198px" />
+    <Link href={`/items/${product.id}?from=${encodeURIComponent(`/category/${slug}`)}`} aria-label={`View ${product.name}`} className="flex gap-3 rounded-xl border border-gray-200 p-2">
+      <div className="relative h-[152px] w-[118px] shrink-0 overflow-hidden rounded-lg bg-gray-100">
+        <SafeImage src={productImageSrc(product)} alt={product.name} fill sizes="118px" />
       </div>
-      <div className="space-y-1 p-2">
-        <p className="text-base font-bold leading-[19px] text-brand">€{product.price.toFixed(2)}</p>
-        <h2 className="line-clamp-2 text-base font-medium leading-[19px]">{product.name}</h2>
-        <p className="truncate pt-1 text-xs text-gray-600">
-          {product.size === "One size" ? product.size : `Size ${product.size}`} <span aria-hidden="true">·</span> {product.condition}
-        </p>
-        <div className="flex items-center gap-1 pt-1 text-gray-600">
-          <Image src="/images/location.svg" alt="" width={8} height={10} />
-          <span className="truncate text-xs">{product.location}</span>
-          {product.rating && <><Image src="/images/star.png" alt="" width={8} height={10} /><span className="text-[10px]"><span className="sr-only">Seller rating </span>{product.rating}</span></>}
+      {/* One card per row, so short titles don't reserve a second line. The details stay together, centred beside the photo. */}
+      <div className="flex min-w-0 flex-1 flex-col justify-center py-1">
+        <div className="mr-12 flex items-center gap-2"><p className="text-lg font-bold leading-5 text-brand">€{product.price.toFixed(2)}</p><ColorSwatch color={product.color} labelled /></div>
+        <h2 className="mt-1 mr-12 line-clamp-2 text-base wrap-anywhere font-medium leading-[19px]">{product.name}</h2>
+        <div className="mt-2"><ProductTags product={product} /></div>
+        <div className="flex items-center gap-1 pt-2 text-gray-600">
+          <Image src="/images/location.svg" alt="" width={8} height={10} className="shrink-0" />
+          <span className="one-line text-xs">{product.location}</span>
+          {product.rating && <><Image src="/images/star.png" alt="" width={8} height={10} className="shrink-0" /><span className="shrink-0 text-[10px]"><span className="sr-only">Seller rating </span>{product.rating}</span></>}
         </div>
       </div>
     </Link>
-    <button type="button" aria-label={`${saved ? "Remove" : "Save"} ${product.name}${saved ? " from favorites" : " to favorites"}`} aria-pressed={saved} onClick={onToggle} className={`absolute right-3 top-3 flex size-11 items-center justify-center rounded-full shadow-sm transition-colors ${saved ? "bg-fuchsia-200 ring-2 ring-brand" : "bg-white hover:bg-fuchsia-50"}`}>
+    <button type="button" aria-label={`${saved ? "Remove" : "Save"} ${product.name}${saved ? " from favorites" : " to favorites"}`} aria-pressed={saved} onClick={onToggle} className={`absolute right-1.5 top-2 flex size-11 items-center justify-center rounded-full shadow-sm transition-colors ${saved ? "bg-brand-200 ring-2 ring-brand" : "bg-white hover:bg-brand-50"}`}>
       <Image src="/images/heart.svg" alt="" width={18} height={18} />
     </button>
   </article>;
@@ -131,19 +133,12 @@ export function CategoryListingScreen({ title, slug, products }: { title: string
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-[430px] bg-white shadow-sm">
-      <div className="sticky top-0 z-30 border-b border-gray-100 bg-white">
-        <header className="flex h-16 items-center gap-3 px-3">
-          <Link href="/" aria-label="Back to home" className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-gray-50">
-            <Image src="/images/back.svg" alt="" width={18} height={18} />
-          </Link>
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-lg font-medium text-ink">{title}</h1>
-            <p className="text-xs text-gray-500">{visibleProducts.length} {visibleProducts.length === 1 ? "item" : "items"}</p>
-          </div>
-          <button type="button" aria-label="Search this category" aria-expanded={searchOpen} onClick={() => setSearchOpen(open => !open)} className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50">
-            <Image src="/images/nav-search.svg" alt="" width={20} height={20} />
-          </button>
-        </header>
+      <PageHeader title={title} subtitle={`${visibleProducts.length} ${visibleProducts.length === 1 ? "item" : "items"}`} backHref="/" backLabel="Back to home">
+        <button type="button" aria-label="Search this category" aria-expanded={searchOpen} onClick={() => setSearchOpen(open => !open)} className="flex size-11 items-center justify-center rounded-full hover:bg-gray-50">
+          <Image src="/images/nav-search.svg" alt="" width={20} height={20} />
+        </button>
+      </PageHeader>
+      <div className="sticky top-16 z-20 border-b border-gray-100 bg-white pt-3">
         {searchOpen && <div role="search" className="px-4 pb-3">
           <label className="relative block">
             <span className="sr-only">Search in {title}</span>
@@ -152,17 +147,17 @@ export function CategoryListingScreen({ title, slug, products }: { title: string
           </label>
         </div>}
         <div aria-label="Filter listings" className="category-scroll flex gap-2 overflow-x-auto px-3 pb-3">
-          {chipOptions.map(chip => <button key={chip.kind} type="button" onClick={() => setActiveSheet(chip.kind)} aria-label={`${chip.label}${chip.active ? " filter selected" : ""}`} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm ${chip.active ? "border-brand bg-fuchsia-50 text-brand" : "border-gray-200 bg-white text-ink"}`}>
+          {chipOptions.map(chip => <button key={chip.kind} type="button" onClick={() => setActiveSheet(chip.kind)} aria-label={`${chip.label}${chip.active ? " filter selected" : ""}`} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm ${chip.active ? "border-brand bg-brand/5 text-brand" : "border-gray-200 bg-white text-ink"}`}>
             {chip.label}
             {chip.active && <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />}
           </button>)}
         </div>
       </div>
 
-      <main className="grid grid-cols-2 gap-x-3 gap-y-4 px-4 pt-3 pb-[88px]" aria-label={`${title} listings`}>
+      <main className="space-y-3 px-4 pt-3 pb-[calc(88px+env(safe-area-inset-bottom))]" aria-label={`${title} listings`}>
         {visibleProducts.length
           ? visibleProducts.map(product => <CategoryProductCard key={product.id} product={product} slug={slug} saved={favorites.includes(product.id)} onToggle={() => toggleFavorite(product.id)} />)
-          : <div className="col-span-2"><EmptyState title={query || size || condition || location || priceRange !== "all" ? "No items found" : "No items yet"} message="Try changing your search or filters." /></div>}
+          : <EmptyState title={query || size || condition || location || priceRange !== "all" ? "No items found" : "No items yet"} message="Try changing your search or filters." />}
       </main>
 
       <BottomNavigation active="Search" onUnavailable={() => {}} />
@@ -179,8 +174,8 @@ export function CategoryListingScreen({ title, slug, products }: { title: string
           <div className="max-h-[55dvh] overflow-y-auto">
             {optionsFor(activeSheet).map(option => {
               const selected = selectedValues[activeSheet] === option.value;
-              return <button key={option.value || "any"} type="button" aria-pressed={selected} onClick={() => selectOption(option.value)} className="flex min-h-12 w-full items-center justify-between border-b border-gray-100 px-2 text-left text-sm hover:bg-fuchsia-50">
-                <span>{option.label}</span>
+              return <button key={option.value || "any"} type="button" aria-pressed={selected} onClick={() => selectOption(option.value)} className="flex min-h-12 w-full items-center justify-between border-b border-gray-100 px-2 text-left text-sm hover:bg-brand-50">
+                <span className="min-w-0">{option.label}</span>
                 {selected && <span aria-label="Selected" className="text-lg font-semibold text-brand">✓</span>}
               </button>;
             })}
